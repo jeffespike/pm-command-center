@@ -8,926 +8,651 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --bg:        #ffffff;
-  --bg2:       #f7f7f5;
-  --bg3:       #f0f0ec;
-  --border:    #e5e5e0;
-  --border2:   #d4d4cc;
-  --text:      #1a1a18;
-  --text2:     #6b6b65;
-  --text3:     #9b9b94;
-  --accent:    #1a1a18;
-  --green:     #16a34a;
-  --red:       #dc2626;
-  --blue:      #2563eb;
-  --amber:     #d97706;
-  --radius:    12px;
-  --radius-sm: 8px;
-  --sidebar:   260px;
-  --shadow:    0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-  --shadow-md: 0 4px 16px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
+  --bg:#ffffff; --bg2:#f7f7f5; --bg3:#f0f0ec;
+  --border:#e5e5e0; --border2:#d4d4cc;
+  --text:#1a1a18; --text2:#6b6b65; --text3:#9b9b94;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb; --amber:#d97706;
+  --radius:12px; --radius-sm:8px; --sidebar:260px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,.07),0 1px 4px rgba(0,0,0,.04);
 }
+html,body{height:100%;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;display:flex;flex-direction:column;overflow:hidden;}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-track{background:transparent;} ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+.app{display:flex;height:100vh;overflow:hidden;}
 
-html, body { height: 100%; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;}
+.sidebar-top{padding:20px 16px 16px;border-bottom:1px solid var(--border);}
+.logo{display:flex;align-items:center;gap:9px;margin-bottom:20px;}
+.logo-mark{width:28px;height:28px;background:var(--text);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-mark svg{width:14px;height:14px;}
+.logo-name{font-size:13px;font-weight:600;letter-spacing:-0.2px;color:var(--text);}
+.logo-name span{color:var(--text3);font-weight:400;}
+.modes{display:flex;flex-direction:column;gap:2px;}
+.mode-btn{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--text2);width:100%;text-align:left;transition:background .15s,color .15s;}
+.mode-btn:hover{background:var(--bg3);color:var(--text);}
+.mode-btn.active{background:var(--bg);color:var(--text);box-shadow:var(--shadow);}
+.mode-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;background:var(--bg3);}
+.mode-btn.active .mode-icon{background:var(--bg2);}
+.mode-btn[data-mode="sentinel"] .mode-icon{color:var(--red);}
+.mode-btn[data-mode="stakeholder"] .mode-icon{color:var(--blue);}
+.mode-btn[data-mode="simulator"] .mode-icon{color:var(--amber);}
+.mode-btn[data-mode="general"] .mode-icon{color:var(--green);}
+.sidebar-section{padding:16px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.sidebar-label{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.project-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;cursor:pointer;transition:border-color .15s;}
+.project-card:hover{border-color:var(--border2);}
+.project-card-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.project-card-meta{font-size:11px;color:var(--text3);}
+.project-card-empty{color:var(--text3);font-size:12px;}
+.quick-actions{display:flex;flex-direction:column;gap:2px;}
+.quick-btn{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text2);width:100%;text-align:left;transition:background .15s,color .15s;line-height:1.4;}
+.quick-btn:hover{background:var(--bg3);color:var(--text);}
+.quick-btn-icon{font-size:12px;margin-top:1px;flex-shrink:0;}
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.version-tag{font-size:11px;color:var(--text3);font-family:'Geist Mono',monospace;}
 
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+/* LANG SWITCHER */
+.lang-switcher{display:flex;gap:2px;background:var(--bg3);border-radius:6px;padding:2px;}
+.lang-btn{border:none;background:transparent;cursor:pointer;font-family:'Geist Mono',monospace;font-size:10px;font-weight:600;color:var(--text3);padding:3px 6px;border-radius:4px;transition:background .15s,color .15s;letter-spacing:.3px;}
+.lang-btn:hover{color:var(--text);}
+.lang-btn.active{background:var(--bg);color:var(--text);box-shadow:var(--shadow);}
 
-/* ── LAYOUT ── */
-.app { display: flex; height: 100vh; overflow: hidden; }
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px;border-bottom:1px solid var(--border);flex-shrink:0;gap:16px;}
+.topbar-mode{display:flex;align-items:center;gap:8px;}
+.topbar-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.topbar-dot[data-mode="sentinel"]{background:var(--red);}
+.topbar-dot[data-mode="stakeholder"]{background:var(--blue);}
+.topbar-dot[data-mode="simulator"]{background:var(--amber);}
+.topbar-dot[data-mode="general"]{background:var(--green);}
+.topbar-title{font-size:13px;font-weight:500;color:var(--text);}
+.topbar-desc{font-size:12px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-actions{display:flex;gap:6px;flex-shrink:0;}
+.icon-btn{width:30px;height:30px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:13px;transition:background .15s,border-color .15s;}
+.icon-btn:hover{background:var(--bg2);border-color:var(--border2);color:var(--text);}
 
-/* ── SIDEBAR ── */
-.sidebar {
-  width: var(--sidebar);
-  background: var(--bg2);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  overflow: hidden;
-}
+/* MESSAGES */
+.messages{flex:1;overflow-y:auto;padding:32px 0;}
+.messages-inner{max-width:680px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:0;}
+.welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 0 40px;gap:8px;}
+.welcome-logo{width:44px;height:44px;background:var(--text);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.welcome-logo svg{width:22px;height:22px;}
+.welcome h1{font-size:20px;font-weight:600;letter-spacing:-0.4px;color:var(--text);}
+.welcome-sub{font-size:14px;color:var(--text2);max-width:380px;line-height:1.55;margin-bottom:28px;}
+.welcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:480px;}
+.welcome-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;}
+.welcome-card:hover{border-color:var(--border2);background:var(--bg3);transform:translateY(-1px);}
+.welcome-card-icon{font-size:18px;margin-bottom:8px;}
+.welcome-card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.welcome-card-desc{font-size:11px;color:var(--text3);line-height:1.5;}
+.msg-row{display:flex;gap:14px;padding:10px 0;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.msg-row.user{flex-direction:row-reverse;}
+.msg-avatar{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px;}
+.msg-avatar.user-av{background:var(--text);color:var(--bg);font-size:11px;font-weight:700;font-family:'Geist Mono',monospace;}
+.msg-avatar.ai-av{background:var(--bg2);border:1px solid var(--border);}
+.msg-avatar.sentinel-av{background:#fef2f2;border-color:#fecaca;}
+.msg-avatar.stakeholder-av{background:#eff6ff;border-color:#bfdbfe;}
+.msg-avatar.simulator-av{background:#fffbeb;border-color:#fde68a;}
+.msg-avatar.general-av{background:#f0fdf4;border-color:#bbf7d0;}
+.msg-content{flex:1;min-width:0;}
+.msg-row.user .msg-content{display:flex;justify-content:flex-end;}
+.msg-bubble{font-size:14px;line-height:1.65;color:var(--text);}
+.msg-bubble.user-bubble{background:var(--text);color:var(--bg);padding:10px 14px;border-radius:12px 12px 2px 12px;max-width:82%;font-size:13.5px;}
+.msg-bubble.ai-bubble{max-width:100%;}
+.msg-bubble h3{font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--text);letter-spacing:-0.1px;}
+.msg-bubble h3:first-child{margin-top:0;}
+.msg-bubble p{margin-bottom:8px;color:var(--text);}
+.msg-bubble p:last-child{margin-bottom:0;}
+.msg-bubble ul,.msg-bubble ol{padding-left:18px;margin:6px 0;}
+.msg-bubble li{margin-bottom:3px;font-size:13.5px;color:var(--text2);}
+.msg-bubble strong{font-weight:600;color:var(--text);}
+.msg-bubble em{font-style:italic;color:var(--text2);}
+.msg-bubble code{font-family:'Geist Mono',monospace;font-size:12px;background:var(--bg2);border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:var(--text);}
+.msg-mode-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:8px;}
+.msg-mode-tag.general{background:#f0fdf4;color:var(--green);}
+.msg-mode-tag.sentinel{background:#fef2f2;color:var(--red);}
+.msg-mode-tag.stakeholder{background:#eff6ff;color:var(--blue);}
+.msg-mode-tag.simulator{background:#fffbeb;color:var(--amber);}
+.loading-row{display:flex;gap:14px;padding:10px 0;}
+.typing{display:flex;align-items:center;gap:4px;padding:12px 0 4px;}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:pulse 1.4s ease infinite;}
+.typing span:nth-child(2){animation-delay:.2s;} .typing span:nth-child(3){animation-delay:.4s;}
+@keyframes pulse{0%,60%,100%{opacity:.3;transform:scale(.85);}30%{opacity:1;transform:scale(1);}}
 
-.sidebar-top {
-  padding: 20px 16px 16px;
-  border-bottom: 1px solid var(--border);
-}
+/* INPUT */
+.input-area{padding:16px 24px 20px;flex-shrink:0;}
+.input-wrap{max-width:680px;margin:0 auto;}
+.input-box{display:flex;align-items:flex-end;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;transition:border-color .15s,box-shadow .15s;}
+.input-box:focus-within{border-color:var(--border2);box-shadow:0 0 0 3px rgba(0,0,0,.04);}
+textarea{flex:1;background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);resize:none;max-height:140px;line-height:1.5;}
+textarea::placeholder{color:var(--text3);}
+.send-btn{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--text);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .15s,transform .1s;}
+.send-btn:hover{opacity:.85;} .send-btn:active{transform:scale(.95);} .send-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+.send-btn svg{width:14px;height:14px;}
+.input-hint{text-align:center;font-size:11px;color:var(--text3);margin-top:10px;}
+.input-hint kbd{font-family:'Geist Mono',monospace;font-size:10px;background:var(--bg3);border:1px solid var(--border2);border-radius:3px;padding:1px 4px;color:var(--text2);}
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 20px;
-}
-.logo-mark {
-  width: 28px; height: 28px;
-  background: var(--text);
-  border-radius: 7px;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.logo-mark svg { width: 14px; height: 14px; }
-.logo-name {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-  color: var(--text);
-}
-.logo-name span { color: var(--text3); font-weight: 400; }
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.18);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;width:420px;max-width:90vw;box-shadow:var(--shadow-md);transform:scale(.97) translateY(8px);transition:transform .2s;}
+.overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-title{font-size:16px;font-weight:600;letter-spacing:-0.3px;margin-bottom:20px;color:var(--text);}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--text);outline:none;transition:border-color .15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--border2);}
+.field select option{background:var(--bg);}
+.modal-actions{display:flex;gap:8px;margin-top:20px;}
+.btn{flex:1;padding:9px 16px;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;transition:opacity .15s;border:none;}
+.btn:hover{opacity:.85;}
+.btn-primary{background:var(--text);color:var(--bg);}
+.btn-ghost{background:var(--bg2);color:var(--text2);border:1px solid var(--border);flex:0 0 auto;padding:9px 14px;}
 
-/* Modes */
-.modes { display: flex; flex-direction: column; gap: 2px; }
-.mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text2);
-  width: 100%;
-  text-align: left;
-  transition: background 0.15s, color 0.15s;
-  position: relative;
-}
-.mode-btn:hover { background: var(--bg3); color: var(--text); }
-.mode-btn.active { background: var(--bg); color: var(--text); box-shadow: var(--shadow); }
-.mode-icon {
-  width: 26px; height: 26px;
-  border-radius: 6px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px;
-  flex-shrink: 0;
-  background: var(--bg3);
-}
-.mode-btn.active .mode-icon { background: var(--bg2); }
-.mode-btn[data-mode="sentinel"] .mode-icon  { color: var(--red); }
-.mode-btn[data-mode="stakeholder"] .mode-icon { color: var(--blue); }
-.mode-btn[data-mode="simulator"] .mode-icon { color: var(--amber); }
-.mode-btn[data-mode="general"] .mode-icon { color: var(--green); }
-
-/* Sidebar sections */
-.sidebar-section {
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.sidebar-label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  color: var(--text3);
-  margin-bottom: 10px;
-}
-
-/* Project card */
-.project-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-.project-card:hover { border-color: var(--border2); }
-.project-card-name {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-.project-card-meta { font-size: 11px; color: var(--text3); }
-.project-card-empty { color: var(--text3); font-size: 12px; }
-
-/* Quick actions */
-.quick-actions { display: flex; flex-direction: column; gap: 2px; }
-.quick-btn {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  color: var(--text2);
-  width: 100%;
-  text-align: left;
-  transition: background 0.15s, color 0.15s;
-  line-height: 1.4;
-}
-.quick-btn:hover { background: var(--bg3); color: var(--text); }
-.quick-btn-icon { font-size: 12px; margin-top: 1px; flex-shrink: 0; }
-
-.sidebar-footer {
-  margin-top: auto;
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-}
-.version-tag {
-  font-size: 11px;
-  color: var(--text3);
-  font-family: 'Geist Mono', monospace;
-}
-
-/* ── MAIN CHAT ── */
-.main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--bg);
-}
-
-/* Top bar */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-  height: 52px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-  gap: 16px;
-}
-.topbar-mode {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.topbar-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  flex-shrink: 0;
-}
-.topbar-dot[data-mode="sentinel"]   { background: var(--red); }
-.topbar-dot[data-mode="stakeholder"]{ background: var(--blue); }
-.topbar-dot[data-mode="simulator"]  { background: var(--amber); }
-.topbar-dot[data-mode="general"]    { background: var(--green); }
-.topbar-title {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
-}
-.topbar-desc {
-  font-size: 12px;
-  color: var(--text3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
-.icon-btn {
-  width: 30px; height: 30px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: transparent;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text2);
-  font-size: 13px;
-  transition: background 0.15s, border-color 0.15s;
-}
-.icon-btn:hover { background: var(--bg2); border-color: var(--border2); color: var(--text); }
-
-/* ── MESSAGES ── */
-.messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 32px 0;
-}
-.messages-inner {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-/* Welcome */
-.welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 60px 0 40px;
-  gap: 8px;
-}
-.welcome-logo {
-  width: 44px; height: 44px;
-  background: var(--text);
-  border-radius: 11px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 8px;
-}
-.welcome-logo svg { width: 22px; height: 22px; }
-.welcome h1 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.4px;
-  color: var(--text);
-}
-.welcome-sub {
-  font-size: 14px;
-  color: var(--text2);
-  max-width: 380px;
-  line-height: 1.55;
-  margin-bottom: 28px;
-}
-.welcome-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: 100%;
-  max-width: 480px;
-}
-.welcome-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
-}
-.welcome-card:hover {
-  border-color: var(--border2);
-  background: var(--bg3);
-  transform: translateY(-1px);
-}
-.welcome-card-icon { font-size: 18px; margin-bottom: 8px; }
-.welcome-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
-.welcome-card-desc { font-size: 11px; color: var(--text3); line-height: 1.5; }
-
-/* Message rows */
-.msg-row {
-  display: flex;
-  gap: 14px;
-  padding: 10px 0;
-  animation: fadeIn 0.2s ease;
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.msg-row.user { flex-direction: row-reverse; }
-
-.msg-avatar {
-  width: 28px; height: 28px;
-  border-radius: 7px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.msg-avatar.user-av {
-  background: var(--text);
-  color: var(--bg);
-  font-size: 11px;
-  font-weight: 700;
-  font-family: 'Geist Mono', monospace;
-}
-.msg-avatar.ai-av {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-}
-.msg-avatar.sentinel-av  { background: #fef2f2; border-color: #fecaca; }
-.msg-avatar.stakeholder-av { background: #eff6ff; border-color: #bfdbfe; }
-.msg-avatar.simulator-av { background: #fffbeb; border-color: #fde68a; }
-.msg-avatar.general-av   { background: #f0fdf4; border-color: #bbf7d0; }
-
-.msg-content { flex: 1; min-width: 0; }
-.msg-row.user .msg-content { display: flex; justify-content: flex-end; }
-
-.msg-bubble {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--text);
-}
-.msg-bubble.user-bubble {
-  background: var(--text);
-  color: var(--bg);
-  padding: 10px 14px;
-  border-radius: 12px 12px 2px 12px;
-  max-width: 82%;
-  font-size: 13.5px;
-}
-.msg-bubble.ai-bubble {
-  max-width: 100%;
-}
-.msg-bubble h3 {
-  font-size: 13px;
-  font-weight: 600;
-  margin: 14px 0 6px;
-  color: var(--text);
-  letter-spacing: -0.1px;
-}
-.msg-bubble h3:first-child { margin-top: 0; }
-.msg-bubble p { margin-bottom: 8px; color: var(--text); }
-.msg-bubble p:last-child { margin-bottom: 0; }
-.msg-bubble ul, .msg-bubble ol { padding-left: 18px; margin: 6px 0; }
-.msg-bubble li { margin-bottom: 3px; font-size: 13.5px; color: var(--text2); }
-.msg-bubble strong { font-weight: 600; color: var(--text); }
-.msg-bubble em { font-style: italic; color: var(--text2); }
-.msg-bubble code {
-  font-family: 'Geist Mono', monospace;
-  font-size: 12px;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  padding: 1px 5px;
-  border-radius: 4px;
-  color: var(--text);
-}
-
-/* Mode tag */
-.msg-mode-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-}
-.msg-mode-tag.general    { background: #f0fdf4; color: var(--green); }
-.msg-mode-tag.sentinel   { background: #fef2f2; color: var(--red); }
-.msg-mode-tag.stakeholder{ background: #eff6ff; color: var(--blue); }
-.msg-mode-tag.simulator  { background: #fffbeb; color: var(--amber); }
-
-/* Loading */
-.loading-row { display: flex; gap: 14px; padding: 10px 0; }
-.typing {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 0 4px;
-}
-.typing span {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--text3);
-  animation: pulse 1.4s ease infinite;
-}
-.typing span:nth-child(2) { animation-delay: .2s; }
-.typing span:nth-child(3) { animation-delay: .4s; }
-@keyframes pulse {
-  0%, 60%, 100% { opacity: .3; transform: scale(.85); }
-  30%           { opacity: 1;  transform: scale(1); }
-}
-
-/* ── INPUT ── */
-.input-area {
-  padding: 16px 24px 20px;
-  flex-shrink: 0;
-}
-.input-wrap {
-  max-width: 680px;
-  margin: 0 auto;
-}
-.input-box {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.input-box:focus-within {
-  border-color: var(--border2);
-  box-shadow: 0 0 0 3px rgba(0,0,0,.04);
-}
-textarea {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  color: var(--text);
-  resize: none;
-  max-height: 140px;
-  line-height: 1.5;
-}
-textarea::placeholder { color: var(--text3); }
-.send-btn {
-  width: 32px; height: 32px;
-  border-radius: var(--radius-sm);
-  background: var(--text);
-  border: none;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  transition: opacity 0.15s, transform 0.1s;
-}
-.send-btn:hover { opacity: .85; }
-.send-btn:active { transform: scale(.95); }
-.send-btn:disabled { opacity: .3; cursor: not-allowed; transform: none; }
-.send-btn svg { width: 14px; height: 14px; }
-
-.input-hint {
-  text-align: center;
-  font-size: 11px;
-  color: var(--text3);
-  margin-top: 10px;
-}
-.input-hint kbd {
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  background: var(--bg3);
-  border: 1px solid var(--border2);
-  border-radius: 3px;
-  padding: 1px 4px;
-  color: var(--text2);
-}
-
-/* ── MODAL ── */
-.overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,.18);
-  backdrop-filter: blur(4px);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 200;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.2s;
-}
-.overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px;
-  width: 420px;
-  max-width: 90vw;
-  box-shadow: var(--shadow-md);
-  transform: scale(.97) translateY(8px);
-  transition: transform 0.2s;
-}
-.overlay.open .modal { transform: scale(1) translateY(0); }
-.modal-title {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-  margin-bottom: 20px;
-  color: var(--text);
-}
-.field { margin-bottom: 14px; }
-.field label {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .5px;
-  text-transform: uppercase;
-  color: var(--text3);
-  margin-bottom: 6px;
-}
-.field input, .field select, .field textarea {
-  width: 100%;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 9px 12px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13.5px;
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.15s;
-}
-.field input:focus, .field select:focus, .field textarea:focus {
-  border-color: var(--border2);
-}
-.field select option { background: var(--bg); }
-.modal-actions { display: flex; gap: 8px; margin-top: 20px; }
-.btn {
-  flex: 1;
-  padding: 9px 16px;
-  border-radius: var(--radius-sm);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: opacity 0.15s;
-  border: none;
-}
-.btn:hover { opacity: .85; }
-.btn-primary { background: var(--text); color: var(--bg); }
-.btn-ghost { background: var(--bg2); color: var(--text2); border: 1px solid var(--border); flex: 0 0 auto; padding: 9px 14px; }
-
-/* ── DIVIDER ── */
-.day-divider {
-  display: flex; align-items: center; gap: 12px;
-  padding: 8px 0;
-  color: var(--text3);
-  font-size: 11px;
-}
-.day-divider::before, .day-divider::after {
-  content: ''; flex: 1; height: 1px; background: var(--border);
-}
-
-@media (max-width: 640px) {
-  .sidebar { display: none; }
-  .welcome-grid { grid-template-columns: 1fr; }
-  .topbar-desc { display: none; }
-}
+@media(max-width:640px){.sidebar{display:none;}.welcome-grid{grid-template-columns:1fr;}.topbar-desc{display:none;}}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- ── SIDEBAR ── -->
-  <aside class="sidebar">
-    <div class="sidebar-top">
-      <div class="logo">
-        <div class="logo-mark">
-          <svg viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M8 3v10" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.4"/>
-          </svg>
-        </div>
-        <div class="logo-name">PM Command <span>Center</span></div>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3v10" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.4"/></svg>
       </div>
-      <div class="modes">
-        <button class="mode-btn active" data-mode="general" onclick="setMode('general')">
-          <span class="mode-icon">◎</span> Assistente Geral
-        </button>
-        <button class="mode-btn" data-mode="sentinel" onclick="setMode('sentinel')">
-          <span class="mode-icon">⚑</span> PM Sentinel
-        </button>
-        <button class="mode-btn" data-mode="stakeholder" onclick="setMode('stakeholder')">
-          <span class="mode-icon">⬡</span> StakeholderIQ
-        </button>
-        <button class="mode-btn" data-mode="simulator" onclick="setMode('simulator')">
-          <span class="mode-icon">◈</span> Flight Simulator
-        </button>
-      </div>
+      <div class="logo-name">PM Command <span>Center</span></div>
     </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-label">Projeto</div>
-      <div class="project-card" onclick="openModal()">
-        <div id="sb-name" class="project-card-empty">Clique para configurar →</div>
-        <div id="sb-meta" class="project-card-meta" style="display:none"></div>
-      </div>
+    <div class="modes">
+      <button class="mode-btn active" data-mode="general" onclick="setMode('general')">
+        <span class="mode-icon">◎</span> <span data-i18n="mode_general">Assistente Geral</span>
+      </button>
+      <button class="mode-btn" data-mode="sentinel" onclick="setMode('sentinel')">
+        <span class="mode-icon">⚑</span> PM Sentinel
+      </button>
+      <button class="mode-btn" data-mode="stakeholder" onclick="setMode('stakeholder')">
+        <span class="mode-icon">⬡</span> StakeholderIQ
+      </button>
+      <button class="mode-btn" data-mode="simulator" onclick="setMode('simulator')">
+        <span class="mode-icon">◈</span> <span data-i18n="mode_simulator">Flight Simulator</span>
+      </button>
     </div>
+  </div>
 
-    <div class="sidebar-section" style="flex:1; overflow-y:auto;">
-      <div class="sidebar-label">Ações rápidas</div>
-      <div class="quick-actions">
-        <button class="quick-btn" onclick="quick('Faça uma análise dos 5 principais riscos do projeto com probabilidade, impacto e plano de resposta.')">
-          <span class="quick-btn-icon">⚑</span> Análise de riscos
-        </button>
-        <button class="quick-btn" onclick="quick('Mapeie os stakeholders do projeto usando a matriz Poder × Interesse e sugira estratégias de engajamento.')">
-          <span class="quick-btn-icon">⬡</span> Mapear stakeholders
-        </button>
-        <button class="quick-btn" onclick="quick('Simule o cenário onde o prazo é reduzido em 30%. Apresente 3 opções de resposta com prós e contras.')">
-          <span class="quick-btn-icon">◈</span> Simular corte de prazo
-        </button>
-        <button class="quick-btn" onclick="quick('Gere um health check completo do projeto com indicadores de escopo, prazo, custo, qualidade e risco.')">
-          <span class="quick-btn-icon">◉</span> Health check
-        </button>
-        <button class="quick-btn" onclick="quick('Crie um plano de comunicação semanal com cadência de reuniões, relatórios e canais para cada stakeholder.')">
-          <span class="quick-btn-icon">◌</span> Plano de comunicação
-        </button>
-        <button class="quick-btn" onclick="quick('Quais são as melhores práticas de gestão de mudanças? Inclua template de solicitação de mudança.')">
-          <span class="quick-btn-icon">↻</span> Gestão de mudanças
-        </button>
-      </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label" data-i18n="label_project">Projeto</div>
+    <div class="project-card" onclick="openModal()">
+      <div id="sb-name" class="project-card-empty" data-i18n="project_empty">Clique para configurar →</div>
+      <div id="sb-meta" class="project-card-meta" style="display:none"></div>
     </div>
+  </div>
 
-    <div class="sidebar-footer">
-      <div class="version-tag">v1.0 · claude-haiku-4-5</div>
+  <div class="sidebar-section" style="flex:1;overflow-y:auto;">
+    <div class="sidebar-label" data-i18n="label_quick">Ações rápidas</div>
+    <div class="quick-actions" id="quickActions"></div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="version-tag">v1.0 · claude-haiku-4-5</div>
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="setLang('pt')" data-lang="pt">PT</button>
+      <button class="lang-btn" onclick="setLang('en')" data-lang="en">EN</button>
+      <button class="lang-btn" onclick="setLang('es')" data-lang="es">ES</button>
+      <button class="lang-btn" onclick="setLang('it')" data-lang="it">IT</button>
     </div>
-  </aside>
+  </div>
+</aside>
 
-  <!-- ── MAIN ── -->
-  <div class="main">
-    <!-- Topbar -->
-    <div class="topbar">
-      <div class="topbar-mode">
-        <div class="topbar-dot" id="topDot" data-mode="general"></div>
-        <span class="topbar-title" id="topTitle">Assistente Geral</span>
-        <span style="color:var(--border2); margin: 0 8px;">·</span>
-        <span class="topbar-desc" id="topDesc">Suporte completo em gestão de projetos</span>
-      </div>
-      <div class="topbar-actions">
-        <button class="icon-btn" onclick="clearChat()" title="Limpar conversa">
-          <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
-            <path d="M2 4h12M5 4V3a1 1 0 011-1h4a1 1 0 011 1v1M6 7v5M10 7v5M3 4l1 9a1 1 0 001 1h6a1 1 0 001-1l1-9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-mode">
+      <div class="topbar-dot" id="topDot" data-mode="general"></div>
+      <span class="topbar-title" id="topTitle"></span>
+      <span style="color:var(--border2);margin:0 8px;">·</span>
+      <span class="topbar-desc" id="topDesc"></span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" onclick="clearChat()" id="btn-clear" title="Clear">
+        <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M2 4h12M5 4V3a1 1 0 011-1h4a1 1 0 011 1v1M6 7v5M10 7v5M3 4l1 9a1 1 0 001 1h6a1 1 0 001-1l1-9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openModal()" title="Settings">
+        <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41M8 5.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="messages-inner" id="msgInner"></div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-wrap">
+      <div class="input-box">
+        <textarea id="userInput" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button class="icon-btn" onclick="openModal()" title="Configurar projeto">
-          <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
-            <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41M8 5.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-          </svg>
-        </button>
       </div>
-    </div>
-
-    <!-- Messages -->
-    <div class="messages" id="messages">
-      <div class="messages-inner" id="msgInner">
-        <!-- Welcome -->
-        <div class="welcome" id="welcomeScreen">
-          <div class="welcome-logo">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L12 6M12 18L12 22M2 12H6M18 12H22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" stroke="white" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/>
-            </svg>
-          </div>
-          <h1>Como posso ajudar?</h1>
-          <p class="welcome-sub">Selecione um módulo na barra lateral ou comece com uma das sugestões abaixo.</p>
-          <div class="welcome-grid">
-            <div class="welcome-card" onclick="setMode('general'); sendMsg('Quais são as principais responsabilidades de um gestor de projetos e como você pode me ajudar?')">
-              <div class="welcome-card-icon">◎</div>
-              <div class="welcome-card-title">Assistente Geral</div>
-              <div class="welcome-card-desc">Planejamento, métricas, templates e melhores práticas.</div>
-            </div>
-            <div class="welcome-card" onclick="setMode('sentinel'); sendMsg('Como o PM Sentinel funciona? Mostre um exemplo de análise de riscos.')">
-              <div class="welcome-card-icon">⚑</div>
-              <div class="welcome-card-title">PM Sentinel</div>
-              <div class="welcome-card-desc">Monitoramento de riscos e planos de contingência.</div>
-            </div>
-            <div class="welcome-card" onclick="setMode('stakeholder'); sendMsg('Como mapear stakeholders usando a matriz Poder × Interesse?')">
-              <div class="welcome-card-icon">⬡</div>
-              <div class="welcome-card-title">StakeholderIQ</div>
-              <div class="welcome-card-desc">Mapeamento e estratégias de engajamento.</div>
-            </div>
-            <div class="welcome-card" onclick="setMode('simulator'); sendMsg('Como o Flight Simulator funciona? Quero simular cenários críticos do meu projeto.')">
-              <div class="welcome-card-icon">◈</div>
-              <div class="welcome-card-title">Flight Simulator</div>
-              <div class="welcome-card-desc">Simulação de cenários: prazos, budget, escopo.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Input -->
-    <div class="input-area">
-      <div class="input-wrap">
-        <div class="input-box">
-          <textarea id="userInput" placeholder="Faça uma pergunta ou descreva um desafio…" rows="1"
-            onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
-            <svg viewBox="0 0 16 16" fill="none">
-              <path d="M2 8h12M9 3l5 5-5 5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-        <div class="input-hint"><kbd>Enter</kbd> para enviar · <kbd>Shift+Enter</kbd> nova linha</div>
-      </div>
+      <div class="input-hint" id="inputHint"></div>
     </div>
   </div>
 </div>
+</div>
 
-<!-- ── MODAL ── -->
+<!-- MODAL -->
 <div class="overlay" id="overlay" onclick="closeOverlay(event)">
   <div class="modal">
-    <div class="modal-title">Configurar projeto</div>
+    <div class="modal-title" data-i18n="modal_title">Configurar projeto</div>
+    <div class="field"><label data-i18n="field_name">Nome do projeto</label><input type="text" id="m-name"></div>
     <div class="field">
-      <label>Nome do projeto</label>
-      <input type="text" id="m-name" placeholder="Ex: Plataforma E-commerce v2">
+      <label data-i18n="field_status">Status</label>
+      <select id="m-status"><option value="" data-i18n="select_placeholder">Selecione…</option></select>
     </div>
+    <div class="field"><label data-i18n="field_deadline">Prazo</label><input type="date" id="m-deadline"></div>
     <div class="field">
-      <label>Status</label>
-      <select id="m-status">
-        <option value="">Selecione…</option>
-        <option>Iniciação</option><option>Planejamento</option><option>Execução</option>
-        <option>Monitoramento</option><option>Encerramento</option><option>Em risco</option><option>Atrasado</option>
-      </select>
+      <label data-i18n="field_team">Tamanho da equipe</label>
+      <select id="m-team"><option value="" data-i18n="select_placeholder">Selecione…</option></select>
     </div>
-    <div class="field">
-      <label>Prazo</label>
-      <input type="date" id="m-deadline">
-    </div>
-    <div class="field">
-      <label>Tamanho da equipe</label>
-      <select id="m-team">
-        <option value="">Selecione…</option>
-        <option>Solo (1)</option><option>Pequena (2–5)</option><option>Média (6–15)</option>
-        <option>Grande (16–50)</option><option>Enterprise (50+)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Contexto adicional</label>
-      <textarea id="m-extra" rows="2" placeholder="Metodologia, tecnologias, desafios principais…"></textarea>
-    </div>
+    <div class="field"><label data-i18n="field_extra">Contexto adicional</label><textarea id="m-extra" rows="2"></textarea></div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveProject()">Salvar</button>
+      <button class="btn btn-ghost" onclick="closeModal()" data-i18n="btn_cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveProject()" data-i18n="btn_save">Salvar</button>
     </div>
   </div>
 </div>
 
 <script>
-// ── STATE ──
-let mode = 'general';
+// ── I18N DICTIONARY ─────────────────────────────────────────────
+const i18n = {
+  pt: {
+    mode_general:'Assistente Geral', mode_simulator:'Flight Simulator',
+    label_project:'Projeto', label_quick:'Ações rápidas',
+    project_empty:'Clique para configurar →',
+    modal_title:'Configurar projeto',
+    field_name:'Nome do projeto', field_status:'Status',
+    field_deadline:'Prazo', field_team:'Tamanho da equipe',
+    field_extra:'Contexto adicional', select_placeholder:'Selecione…',
+    btn_cancel:'Cancelar', btn_save:'Salvar',
+    welcome_h1:'Como posso ajudar?',
+    welcome_sub:'Selecione um módulo na barra lateral ou comece com uma das sugestões abaixo.',
+    input_placeholder:'Faça uma pergunta ou descreva um desafio…',
+    input_hint:'<kbd>Enter</kbd> para enviar · <kbd>Shift+Enter</kbd> nova linha',
+    general_title:'Assistente Geral', general_desc:'Suporte completo em gestão de projetos',
+    sentinel_title:'PM Sentinel', sentinel_desc:'Monitoramento proativo de riscos',
+    stakeholder_title:'StakeholderIQ', stakeholder_desc:'Inteligência e gestão de stakeholders',
+    simulator_title:'Flight Simulator', simulator_desc:'Simulação de cenários críticos',
+    card_general_title:'Assistente Geral', card_general_desc:'Planejamento, métricas, templates e melhores práticas.',
+    card_sentinel_title:'PM Sentinel', card_sentinel_desc:'Monitoramento de riscos e planos de contingência.',
+    card_stakeholder_title:'StakeholderIQ', card_stakeholder_desc:'Mapeamento e estratégias de engajamento.',
+    card_simulator_title:'Flight Simulator', card_simulator_desc:'Simulação de cenários: prazos, budget, escopo.',
+    card_general_q:'Quais são as principais responsabilidades de um gestor de projetos e como você pode me ajudar?',
+    card_sentinel_q:'Como o PM Sentinel funciona? Mostre um exemplo de análise de riscos.',
+    card_stakeholder_q:'Como mapear stakeholders usando a matriz Poder × Interesse?',
+    card_simulator_q:'Como o Flight Simulator funciona? Quero simular cenários críticos do meu projeto.',
+    quick_risks:'Análise de riscos', quick_stakeholders:'Mapear stakeholders',
+    quick_deadline:'Simular corte de prazo', quick_health:'Health check',
+    quick_comms:'Plano de comunicação', quick_change:'Gestão de mudanças',
+    quick_risks_q:'Faça uma análise dos 5 principais riscos do projeto com probabilidade, impacto e plano de resposta.',
+    quick_stakeholders_q:'Mapeie os stakeholders do projeto usando a matriz Poder × Interesse e sugira estratégias de engajamento.',
+    quick_deadline_q:'Simule o cenário onde o prazo é reduzido em 30%. Apresente 3 opções de resposta com prós e contras.',
+    quick_health_q:'Gere um health check completo do projeto com indicadores de escopo, prazo, custo, qualidade e risco.',
+    quick_comms_q:'Crie um plano de comunicação semanal com cadência de reuniões, relatórios e canais para cada stakeholder.',
+    quick_change_q:'Quais são as melhores práticas de gestão de mudanças? Inclua template de solicitação de mudança.',
+    status_opts:['Iniciação','Planejamento','Execução','Monitoramento','Encerramento','Em risco','Atrasado'],
+    team_opts:['Solo (1)','Pequena (2–5)','Média (6–15)','Grande (16–50)','Enterprise (50+)'],
+    err_conn:'Erro de conexão. Verifique o servidor e tente novamente.',
+    sys_general:`Você é um especialista sênior em gestão de projetos (PMP, PRINCE2, SAFe). Apoie gestores em todas as fases do projeto. Responda em português brasileiro — claro, objetivo e prático. Use estrutura com títulos e listas quando necessário. Seja consultivo e antecipe próximas perguntas.`,
+    sys_sentinel:`Você é o PM Sentinel — especialista em gestão proativa de riscos. Identifique, analise e classifique riscos. Responda em português brasileiro. Para cada risco informe: probabilidade, impacto, score P×I, categoria e plano de resposta. Termine com recomendações de ação imediata.`,
+    sys_stakeholder:`Você é o StakeholderIQ — especialista em inteligência de stakeholders. Mapeie, analise e crie estratégias de engajamento. Responda em português brasileiro. Use matriz Poder×Interesse, análise de influência e forneça scripts de comunicação para cada perfil.`,
+    sys_simulator:`Você é o PM Flight Simulator — simulador avançado de cenários de projeto. Simule cenários hipotéticos e avalie impactos. Responda em português brasileiro. Para cada simulação gere 3 opções de resposta com prós e contras e recomende a melhor abordagem.`,
+  },
+  en: {
+    mode_general:'General Assistant', mode_simulator:'Flight Simulator',
+    label_project:'Project', label_quick:'Quick actions',
+    project_empty:'Click to configure →',
+    modal_title:'Configure project',
+    field_name:'Project name', field_status:'Status',
+    field_deadline:'Deadline', field_team:'Team size',
+    field_extra:'Additional context', select_placeholder:'Select…',
+    btn_cancel:'Cancel', btn_save:'Save',
+    welcome_h1:'How can I help?',
+    welcome_sub:'Select a module in the sidebar or start with one of the suggestions below.',
+    input_placeholder:'Ask a question or describe a challenge…',
+    input_hint:'<kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> new line',
+    general_title:'General Assistant', general_desc:'Full project management support',
+    sentinel_title:'PM Sentinel', sentinel_desc:'Proactive risk monitoring',
+    stakeholder_title:'StakeholderIQ', stakeholder_desc:'Stakeholder intelligence & management',
+    simulator_title:'Flight Simulator', simulator_desc:'Critical scenario simulation',
+    card_general_title:'General Assistant', card_general_desc:'Planning, metrics, templates and best practices.',
+    card_sentinel_title:'PM Sentinel', card_sentinel_desc:'Risk monitoring and contingency plans.',
+    card_stakeholder_title:'StakeholderIQ', card_stakeholder_desc:'Mapping and engagement strategies.',
+    card_simulator_title:'Flight Simulator', card_simulator_desc:'Scenario simulation: deadlines, budget, scope.',
+    card_general_q:'What are the main responsibilities of a project manager and how can you help me?',
+    card_sentinel_q:'How does PM Sentinel work? Show me a risk analysis example.',
+    card_stakeholder_q:'How to map stakeholders using the Power × Interest matrix?',
+    card_simulator_q:'How does the Flight Simulator work? I want to simulate critical project scenarios.',
+    quick_risks:'Risk analysis', quick_stakeholders:'Map stakeholders',
+    quick_deadline:'Simulate deadline cut', quick_health:'Health check',
+    quick_comms:'Communication plan', quick_change:'Change management',
+    quick_risks_q:'Analyze the 5 main project risks with probability, impact and response plan.',
+    quick_stakeholders_q:'Map project stakeholders using the Power × Interest matrix and suggest engagement strategies.',
+    quick_deadline_q:'Simulate the scenario where the deadline is reduced by 30%. Present 3 response options with pros and cons.',
+    quick_health_q:'Generate a complete project health check with scope, schedule, cost, quality and risk indicators.',
+    quick_comms_q:'Create a weekly communication plan with meeting cadence, reports and channels for each stakeholder.',
+    quick_change_q:'What are the best practices for change management? Include a change request template.',
+    status_opts:['Initiation','Planning','Execution','Monitoring','Closure','At risk','Delayed'],
+    team_opts:['Solo (1)','Small (2–5)','Medium (6–15)','Large (16–50)','Enterprise (50+)'],
+    err_conn:'Connection error. Check the server and try again.',
+    sys_general:`You are a senior project management expert (PMP, PRINCE2, SAFe). Support managers through all project phases. Respond in English — clear, objective and practical. Use structured headings and lists when needed. Be consultative and anticipate follow-up questions.`,
+    sys_sentinel:`You are PM Sentinel — a proactive risk management specialist. Identify, analyze and classify risks. Respond in English. For each risk provide: probability, impact, P×I score, category and response plan. End with prioritized immediate action recommendations.`,
+    sys_stakeholder:`You are StakeholderIQ — a stakeholder intelligence specialist. Map, analyze and create engagement strategies. Respond in English. Use Power×Interest matrix, influence analysis and provide communication scripts for each profile.`,
+    sys_simulator:`You are the PM Flight Simulator — an advanced project scenario simulator. Simulate hypothetical scenarios and assess impacts. Respond in English. For each simulation generate 3 response options with pros and cons and recommend the best approach.`,
+  },
+  es: {
+    mode_general:'Asistente General', mode_simulator:'Simulador de Vuelo',
+    label_project:'Proyecto', label_quick:'Acciones rápidas',
+    project_empty:'Clic para configurar →',
+    modal_title:'Configurar proyecto',
+    field_name:'Nombre del proyecto', field_status:'Estado',
+    field_deadline:'Fecha límite', field_team:'Tamaño del equipo',
+    field_extra:'Contexto adicional', select_placeholder:'Seleccionar…',
+    btn_cancel:'Cancelar', btn_save:'Guardar',
+    welcome_h1:'¿Cómo puedo ayudar?',
+    welcome_sub:'Selecciona un módulo en la barra lateral o empieza con una de las sugerencias.',
+    input_placeholder:'Haz una pregunta o describe un desafío…',
+    input_hint:'<kbd>Enter</kbd> para enviar · <kbd>Shift+Enter</kbd> nueva línea',
+    general_title:'Asistente General', general_desc:'Soporte completo en gestión de proyectos',
+    sentinel_title:'PM Sentinel', sentinel_desc:'Monitoreo proactivo de riesgos',
+    stakeholder_title:'StakeholderIQ', stakeholder_desc:'Inteligencia y gestión de stakeholders',
+    simulator_title:'Simulador de Vuelo', simulator_desc:'Simulación de escenarios críticos',
+    card_general_title:'Asistente General', card_general_desc:'Planificación, métricas, plantillas y mejores prácticas.',
+    card_sentinel_title:'PM Sentinel', card_sentinel_desc:'Monitoreo de riesgos y planes de contingencia.',
+    card_stakeholder_title:'StakeholderIQ', card_stakeholder_desc:'Mapeo y estrategias de engagement.',
+    card_simulator_title:'Simulador de Vuelo', card_simulator_desc:'Simulación de escenarios: plazos, presupuesto, alcance.',
+    card_general_q:'¿Cuáles son las principales responsabilidades de un gestor de proyectos y cómo puedes ayudarme?',
+    card_sentinel_q:'¿Cómo funciona el PM Sentinel? Muéstrame un ejemplo de análisis de riesgos.',
+    card_stakeholder_q:'¿Cómo mapear stakeholders usando la matriz Poder × Interés?',
+    card_simulator_q:'¿Cómo funciona el Simulador de Vuelo? Quiero simular escenarios críticos de mi proyecto.',
+    quick_risks:'Análisis de riesgos', quick_stakeholders:'Mapear stakeholders',
+    quick_deadline:'Simular recorte de plazo', quick_health:'Health check',
+    quick_comms:'Plan de comunicación', quick_change:'Gestión de cambios',
+    quick_risks_q:'Analiza los 5 principales riesgos del proyecto con probabilidad, impacto y plan de respuesta.',
+    quick_stakeholders_q:'Mapea los stakeholders del proyecto usando la matriz Poder × Interés y sugiere estrategias de engagement.',
+    quick_deadline_q:'Simula el escenario donde el plazo se reduce un 30%. Presenta 3 opciones de respuesta con pros y contras.',
+    quick_health_q:'Genera un health check completo del proyecto con indicadores de alcance, plazo, costo, calidad y riesgo.',
+    quick_comms_q:'Crea un plan de comunicación semanal con cadencia de reuniones, informes y canales para cada stakeholder.',
+    quick_change_q:'¿Cuáles son las mejores prácticas de gestión de cambios? Incluye una plantilla de solicitud de cambio.',
+    status_opts:['Iniciación','Planificación','Ejecución','Seguimiento','Cierre','En riesgo','Atrasado'],
+    team_opts:['Solo (1)','Pequeño (2–5)','Mediano (6–15)','Grande (16–50)','Enterprise (50+)'],
+    err_conn:'Error de conexión. Verifica el servidor e intenta de nuevo.',
+    sys_general:`Eres un experto senior en gestión de proyectos (PMP, PRINCE2, SAFe). Apoya a los gestores en todas las fases del proyecto. Responde en español — claro, objetivo y práctico. Usa estructura con títulos y listas cuando sea necesario. Sé consultivo y anticipa preguntas de seguimiento.`,
+    sys_sentinel:`Eres PM Sentinel — especialista en gestión proactiva de riesgos. Identifica, analiza y clasifica riesgos. Responde en español. Para cada riesgo indica: probabilidad, impacto, puntuación P×I, categoría y plan de respuesta. Termina con recomendaciones de acción inmediata priorizadas.`,
+    sys_stakeholder:`Eres StakeholderIQ — especialista en inteligencia de stakeholders. Mapea, analiza y crea estrategias de engagement. Responde en español. Usa la matriz Poder×Interés, análisis de influencia y proporciona scripts de comunicación para cada perfil.`,
+    sys_simulator:`Eres el Simulador de Vuelo PM — un simulador avanzado de escenarios de proyecto. Simula escenarios hipotéticos y evalúa impactos. Responde en español. Para cada simulación genera 3 opciones de respuesta con pros y contras y recomienda el mejor enfoque.`,
+  },
+  it: {
+    mode_general:'Assistente Generale', mode_simulator:'Simulatore di Volo',
+    label_project:'Progetto', label_quick:'Azioni rapide',
+    project_empty:'Clicca per configurare →',
+    modal_title:'Configura progetto',
+    field_name:'Nome del progetto', field_status:'Stato',
+    field_deadline:'Scadenza', field_team:'Dimensione del team',
+    field_extra:'Contesto aggiuntivo', select_placeholder:'Seleziona…',
+    btn_cancel:'Annulla', btn_save:'Salva',
+    welcome_h1:'Come posso aiutarti?',
+    welcome_sub:'Seleziona un modulo nella barra laterale o inizia con uno dei suggerimenti.',
+    input_placeholder:'Fai una domanda o descrivi una sfida…',
+    input_hint:'<kbd>Enter</kbd> per inviare · <kbd>Shift+Enter</kbd> nuova riga',
+    general_title:'Assistente Generale', general_desc:'Supporto completo alla gestione dei progetti',
+    sentinel_title:'PM Sentinel', sentinel_desc:'Monitoraggio proattivo dei rischi',
+    stakeholder_title:'StakeholderIQ', stakeholder_desc:'Intelligenza e gestione degli stakeholder',
+    simulator_title:'Simulatore di Volo', simulator_desc:'Simulazione di scenari critici',
+    card_general_title:'Assistente Generale', card_general_desc:'Pianificazione, metriche, template e best practice.',
+    card_sentinel_title:'PM Sentinel', card_sentinel_desc:'Monitoraggio dei rischi e piani di contingenza.',
+    card_stakeholder_title:'StakeholderIQ', card_stakeholder_desc:'Mappatura e strategie di coinvolgimento.',
+    card_simulator_title:'Simulatore di Volo', card_simulator_desc:'Simulazione di scenari: scadenze, budget, scope.',
+    card_general_q:'Quali sono le principali responsabilità di un project manager e come puoi aiutarmi?',
+    card_sentinel_q:'Come funziona il PM Sentinel? Mostrami un esempio di analisi dei rischi.',
+    card_stakeholder_q:'Come mappare gli stakeholder usando la matrice Potere × Interesse?',
+    card_simulator_q:'Come funziona il Simulatore di Volo? Voglio simulare scenari critici del mio progetto.',
+    quick_risks:'Analisi dei rischi', quick_stakeholders:'Mappare gli stakeholder',
+    quick_deadline:'Simulare riduzione scadenza', quick_health:'Health check',
+    quick_comms:'Piano di comunicazione', quick_change:'Gestione dei cambiamenti',
+    quick_risks_q:'Analizza i 5 principali rischi del progetto con probabilità, impatto e piano di risposta.',
+    quick_stakeholders_q:'Mappa gli stakeholder del progetto usando la matrice Potere × Interesse e suggerisci strategie di coinvolgimento.',
+    quick_deadline_q:'Simula lo scenario in cui la scadenza viene ridotta del 30%. Presenta 3 opzioni di risposta con pro e contro.',
+    quick_health_q:'Genera un health check completo del progetto con indicatori di scope, tempi, costi, qualità e rischi.',
+    quick_comms_q:'Crea un piano di comunicazione settimanale con cadenza di riunioni, report e canali per ogni stakeholder.',
+    quick_change_q:'Quali sono le migliori pratiche di gestione dei cambiamenti? Includi un template di richiesta di modifica.',
+    status_opts:['Avvio','Pianificazione','Esecuzione','Monitoraggio','Chiusura','A rischio','In ritardo'],
+    team_opts:['Solo (1)','Piccolo (2–5)','Medio (6–15)','Grande (16–50)','Enterprise (50+)'],
+    err_conn:'Errore di connessione. Controlla il server e riprova.',
+    sys_general:`Sei un esperto senior di gestione dei progetti (PMP, PRINCE2, SAFe). Supporta i project manager in tutte le fasi del progetto. Rispondi in italiano — chiaro, obiettivo e pratico. Usa struttura con titoli ed elenchi quando necessario. Sii consulenziale e anticipa le domande di follow-up.`,
+    sys_sentinel:`Sei PM Sentinel — specialista in gestione proattiva dei rischi. Identifica, analizza e classifica i rischi. Rispondi in italiano. Per ogni rischio indica: probabilità, impatto, punteggio P×I, categoria e piano di risposta. Termina con raccomandazioni di azione immediata prioritarie.`,
+    sys_stakeholder:`Sei StakeholderIQ — specialista in intelligenza degli stakeholder. Mappa, analizza e crea strategie di coinvolgimento. Rispondi in italiano. Usa la matrice Potere×Interesse, analisi dell'influenza e fornisci script di comunicazione per ogni profilo.`,
+    sys_simulator:`Sei il Simulatore di Volo PM — un simulatore avanzato di scenari di progetto. Simula scenari ipotetici e valuta gli impatti. Rispondi in italiano. Per ogni simulazione genera 3 opzioni di risposta con pro e contro e raccomanda l'approccio migliore.`,
+  }
+};
+
+// ── DETECT LANGUAGE ──────────────────────────────────────────
+function detectLang() {
+  const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  if (nav.startsWith('pt')) return 'pt';
+  if (nav.startsWith('it')) return 'it';
+  if (nav.startsWith('es')) return 'es';
+  return 'en';
+}
+
+// ── STATE ──────────────────────────────────────────────────────
+let lang    = detectLang();
+let mode    = 'general';
 let loading = false;
 let project = { name:'', status:'', deadline:'', team:'', extra:'' };
 let history = [];
 
-// ── MODE CONFIG ──
-const modes = {
-  general: {
-    title: 'Assistente Geral',
-    desc:  'Suporte completo em gestão de projetos',
-    avatar:'◎',
-    cls:   'general-av',
-    tag:   'general',
-    system:`Você é um especialista sênior em gestão de projetos (PMP, PRINCE2, SAFe).
-Apoie gestores em todas as fases: iniciação, planejamento, execução, monitoramento e encerramento.
-Responda em português brasileiro — claro, objetivo, prático.
-Use estrutura com títulos e listas quando necessário. Forneça exemplos concretos e templates.
-Seja consultivo: antecipe próximas perguntas e ofereça insights adicionais.`
-  },
-  sentinel: {
-    title: 'PM Sentinel',
-    desc:  'Monitoramento proativo de riscos',
-    avatar:'⚑',
-    cls:   'sentinel-av',
-    tag:   'sentinel',
-    system:`Você é o PM Sentinel — especialista em gestão proativa de riscos.
-Identifique, analise e classifique riscos. Crie planos de resposta e contingência.
-Responda em português brasileiro.
-Para cada risco informe: probabilidade (Alta/Média/Baixa), impacto (Alto/Médio/Baixo), score P×I, categoria e plano de resposta.
-Termine sempre com recomendações de ação imediata priorizadas.`
-  },
-  stakeholder: {
-    title: 'StakeholderIQ',
-    desc:  'Inteligência e gestão de stakeholders',
-    avatar:'⬡',
-    cls:   'stakeholder-av',
-    tag:   'stakeholder',
-    system:`Você é o StakeholderIQ — especialista em inteligência de stakeholders.
-Mapeie, analise e crie estratégias de engajamento para todos os envolvidos.
-Responda em português brasileiro.
-Use matriz Poder×Interesse, análise de influência, motivações, estratégias de comunicação e frequência/canal ideal.
-Forneça scripts de comunicação e estratégias para cada perfil.`
-  },
-  simulator: {
-    title: 'Flight Simulator',
-    desc:  'Simulação de cenários críticos',
-    avatar:'◈',
-    cls:   'simulator-av',
-    tag:   'simulator',
-    system:`Você é o PM Flight Simulator — simulador avançado de cenários de projeto.
-Simule cenários hipotéticos, avalie impactos e ajude gestores a se preparar para situações críticas.
-Responda em português brasileiro.
-Para cada simulação: apresente o cenário, analise impactos (escopo/prazo/custo/qualidade/risco), gere 3 opções de resposta com prós e contras, e recomende a melhor abordagem.`
-  }
-};
+// ── APPLY LANGUAGE ─────────────────────────────────────────────
+function applyLang() {
+  const t = i18n[lang];
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
 
-// ── MODE ──
-function setMode(m) {
-  mode = m;
-  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-  document.getElementById('topDot').dataset.mode   = m;
-  document.getElementById('topTitle').textContent  = modes[m].title;
-  document.getElementById('topDesc').textContent   = modes[m].desc;
+  // Static i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key]) el.textContent = t[key];
+  });
+
+  // Lang buttons
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.lang === lang));
+
+  // Placeholder & hint
+  document.getElementById('userInput').placeholder = t.input_placeholder;
+  document.getElementById('inputHint').innerHTML = t.input_hint;
+
+  // Project empty state
+  const sbName = document.getElementById('sb-name');
+  if (!project.name) sbName.textContent = t.project_empty;
+
+  // Status & team selects
+  const sStatus = document.getElementById('m-status');
+  const sTeam   = document.getElementById('m-team');
+  sStatus.innerHTML = `<option value="">${t.select_placeholder}</option>` +
+    t.status_opts.map(o => `<option${project.status===o?' selected':''}>${o}</option>`).join('');
+  sTeam.innerHTML = `<option value="">${t.select_placeholder}</option>` +
+    t.team_opts.map(o => `<option${project.team===o?' selected':''}>${o}</option>`).join('');
+
+  // Quick actions
+  const qa = document.getElementById('quickActions');
+  qa.innerHTML = [
+    ['⚑','quick_risks','quick_risks_q'],
+    ['⬡','quick_stakeholders','quick_stakeholders_q'],
+    ['◈','quick_deadline','quick_deadline_q'],
+    ['◉','quick_health','quick_health_q'],
+    ['◌','quick_comms','quick_comms_q'],
+    ['↻','quick_change','quick_change_q'],
+  ].map(([icon,labelKey,qKey]) =>
+    `<button class="quick-btn" onclick="quick(${JSON.stringify(t[qKey])})">
+      <span class="quick-btn-icon">${icon}</span> ${t[labelKey]}
+    </button>`
+  ).join('');
+
+  // Topbar & mode buttons
+  updateModeUI();
+
+  // Welcome screen
+  rebuildWelcome();
 }
 
-// ── CONTEXT ──
+function setLang(l) {
+  lang = l;
+  applyLang();
+}
+
+// ── MODE ───────────────────────────────────────────────────────
+function getModeConfig(m) {
+  const t = i18n[lang];
+  const base = {
+    general:     { avatar:'◎', cls:'general-av',     tag:'general',     sysKey:'sys_general',     titleKey:'general_title',     descKey:'general_desc' },
+    sentinel:    { avatar:'⚑', cls:'sentinel-av',    tag:'sentinel',    sysKey:'sys_sentinel',    titleKey:'sentinel_title',    descKey:'sentinel_desc' },
+    stakeholder: { avatar:'⬡', cls:'stakeholder-av', tag:'stakeholder', sysKey:'sys_stakeholder', titleKey:'stakeholder_title', descKey:'stakeholder_desc' },
+    simulator:   { avatar:'◈', cls:'simulator-av',   tag:'simulator',   sysKey:'sys_simulator',   titleKey:'simulator_title',   descKey:'simulator_desc' },
+  };
+  const cfg = base[m];
+  return { ...cfg, title: t[cfg.titleKey], desc: t[cfg.descKey], system: t[cfg.sysKey] };
+}
+
+function updateModeUI() {
+  const t = i18n[lang];
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  document.getElementById('topDot').dataset.mode  = mode;
+  document.getElementById('topTitle').textContent = getModeConfig(mode).title;
+  document.getElementById('topDesc').textContent  = getModeConfig(mode).desc;
+  // Update mode button labels
+  document.querySelector('.mode-btn[data-mode="general"] span[data-i18n]').textContent  = t.mode_general;
+  document.querySelector('.mode-btn[data-mode="simulator"] span[data-i18n]').textContent = t.mode_simulator;
+}
+
+function setMode(m) {
+  mode = m;
+  updateModeUI();
+}
+
+// ── WELCOME ────────────────────────────────────────────────────
+function rebuildWelcome() {
+  const existing = document.getElementById('welcomeScreen');
+  if (!existing) return;
+  existing.innerHTML = buildWelcomeHTML();
+}
+
+function buildWelcomeHTML() {
+  const t = i18n[lang];
+  const cards = [
+    ['general','card_general_title','card_general_desc','◎','card_general_q'],
+    ['sentinel','card_sentinel_title','card_sentinel_desc','⚑','card_sentinel_q'],
+    ['stakeholder','card_stakeholder_title','card_stakeholder_desc','⬡','card_stakeholder_q'],
+    ['simulator','card_simulator_title','card_simulator_desc','◈','card_simulator_q'],
+  ].map(([m,titleKey,descKey,icon,qKey]) =>
+    `<div class="welcome-card" onclick="setMode('${m}');sendMsg(${JSON.stringify(t[qKey])})">
+      <div class="welcome-card-icon">${icon}</div>
+      <div class="welcome-card-title">${t[titleKey]}</div>
+      <div class="welcome-card-desc">${t[descKey]}</div>
+    </div>`
+  ).join('');
+  return `
+    <div class="welcome-logo">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L12 6M12 18L12 22M2 12H6M18 12H22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/>
+      </svg>
+    </div>
+    <h1>${t.welcome_h1}</h1>
+    <p class="welcome-sub">${t.welcome_sub}</p>
+    <div class="welcome-grid">${cards}</div>`;
+}
+
+function injectWelcome() {
+  const inner = document.getElementById('msgInner');
+  const w = document.createElement('div');
+  w.className = 'welcome'; w.id = 'welcomeScreen';
+  w.innerHTML = buildWelcomeHTML();
+  inner.appendChild(w);
+}
+
+function hideWelcome() { const w=document.getElementById('welcomeScreen'); if(w) w.remove(); }
+
+// ── CONTEXT STRING ─────────────────────────────────────────────
 function ctxString() {
   if (!project.name) return '';
-  let s = '\n\n[CONTEXTO DO PROJETO]';
-  if (project.name)     s += `\nProjeto: ${project.name}`;
+  let s = '\n\n[PROJECT CONTEXT]';
+  if (project.name)     s += `\nName: ${project.name}`;
   if (project.status)   s += `\nStatus: ${project.status}`;
-  if (project.deadline) s += `\nPrazo: ${new Date(project.deadline+'T00:00:00').toLocaleDateString('pt-BR')}`;
-  if (project.team)     s += `\nEquipe: ${project.team}`;
-  if (project.extra)    s += `\nContexto: ${project.extra}`;
+  if (project.deadline) s += `\nDeadline: ${new Date(project.deadline+'T00:00:00').toLocaleDateString()}`;
+  if (project.team)     s += `\nTeam: ${project.team}`;
+  if (project.extra)    s += `\nContext: ${project.extra}`;
   return s;
 }
 
-// ── SEND ──
-function handleKey(e) { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+// ── SEND ───────────────────────────────────────────────────────
+function handleKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();} }
 function autoResize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,140)+'px'; }
 function quick(text) { hideWelcome(); document.getElementById('userInput').value=text; sendMessage(); }
-
 async function sendMsg(text) { hideWelcome(); await sendMessage(text); }
 
 async function sendMessage(preText) {
   if (loading) return;
   const input = document.getElementById('userInput');
-  const text = preText || input.value.trim();
+  const text  = preText || input.value.trim();
   if (!text) return;
   hideWelcome();
   input.value=''; input.style.height='auto';
-
   appendUser(text);
   history.push({ role:'user', content:text });
   showLoading();
-
   try {
-    const sys = modes[mode].system + ctxString();
+    const cfg = getModeConfig(mode);
     const res = await fetch('/api/chat', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify({
         model:'claude-haiku-4-5-20251001',
         max_tokens:1000,
-        system:sys,
+        system: cfg.system + ctxString(),
         messages: history.slice(-20)
       })
     });
-    const data = await res.json();
-    const reply = data.content?.map(b=>b.text||'').join('\n') || data.error || 'Erro ao obter resposta.';
+    const data  = await res.json();
+    const reply = data.content?.map(b=>b.text||'').join('\n') || data.error || i18n[lang].err_conn;
     removeLoading();
     history.push({ role:'assistant', content:reply });
     appendAI(reply);
   } catch(e) {
     removeLoading();
-    appendAI('Erro de conexão. Verifique o servidor e tente novamente.');
+    appendAI(i18n[lang].err_conn);
   }
 }
 
-// ── RENDER ──
-function hideWelcome() { const w=document.getElementById('welcomeScreen'); if(w) w.remove(); }
-
+// ── RENDER ─────────────────────────────────────────────────────
 function appendUser(text) {
   const row = document.createElement('div');
   row.className = 'msg-row user';
-  row.innerHTML = `
-    <div class="msg-avatar user-av">U</div>
-    <div class="msg-content">
-      <div class="msg-bubble user-bubble">${escHtml(text)}</div>
-    </div>`;
+  row.innerHTML = `<div class="msg-avatar user-av">U</div>
+    <div class="msg-content"><div class="msg-bubble user-bubble">${escHtml(text)}</div></div>`;
   document.getElementById('msgInner').appendChild(row);
   scrollBottom();
 }
 
 function appendAI(text) {
-  const cfg = modes[mode];
+  const cfg = getModeConfig(mode);
   const row = document.createElement('div');
   row.className = 'msg-row';
-  row.innerHTML = `
-    <div class="msg-avatar ai-av ${cfg.cls}">${cfg.avatar}</div>
+  row.innerHTML = `<div class="msg-avatar ai-av ${cfg.cls}">${cfg.avatar}</div>
     <div class="msg-content">
       <div class="msg-mode-tag ${cfg.tag}">${cfg.title}</div>
       <div class="msg-bubble ai-bubble">${formatMd(text)}</div>
@@ -936,36 +661,23 @@ function appendAI(text) {
   scrollBottom();
 }
 
-let loadingEl = null;
 function showLoading() {
-  loading = true;
-  document.getElementById('sendBtn').disabled = true;
-  const cfg = modes[mode];
-  const row = document.createElement('div');
-  row.className = 'loading-row'; row.id = 'loadingRow';
-  row.innerHTML = `
-    <div class="msg-avatar ai-av ${cfg.cls}">${cfg.avatar}</div>
+  loading=true; document.getElementById('sendBtn').disabled=true;
+  const cfg=getModeConfig(mode);
+  const row=document.createElement('div');
+  row.className='loading-row'; row.id='loadingRow';
+  row.innerHTML=`<div class="msg-avatar ai-av ${cfg.cls}">${cfg.avatar}</div>
     <div class="typing"><span></span><span></span><span></span></div>`;
   document.getElementById('msgInner').appendChild(row);
   scrollBottom();
 }
 function removeLoading() {
-  loading = false;
-  document.getElementById('sendBtn').disabled = false;
-  const el = document.getElementById('loadingRow');
-  if (el) el.remove();
+  loading=false; document.getElementById('sendBtn').disabled=false;
+  const el=document.getElementById('loadingRow'); if(el)el.remove();
 }
-
-function scrollBottom() {
-  const m = document.getElementById('messages');
-  m.scrollTop = m.scrollHeight;
-}
-
-function escHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function formatMd(text) {
+function scrollBottom(){ const m=document.getElementById('messages'); m.scrollTop=m.scrollHeight; }
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function formatMd(text){
   return text
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
@@ -977,85 +689,48 @@ function formatMd(text) {
     .replace(/^[-•] (.+)$/gm,'<li>$1</li>')
     .replace(/^\d+\. (.+)$/gm,'<li>$1</li>')
     .replace(/(<li>[\s\S]*?<\/li>)/g,'<ul>$1</ul>')
-    .replace(/\n\n/g,'</p><p>')
-    .replace(/\n/g,'<br>')
-    .replace(/^(?!<)(.)/,'<p>$1')
-    .replace(/([^>])$/,'$1</p>');
+    .replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>')
+    .replace(/^(?!<)(.)/,'<p>$1').replace(/([^>])$/,'$1</p>');
 }
 
 function clearChat() {
-  history = [];
-  const inner = document.getElementById('msgInner');
-  inner.innerHTML = '';
-  // Re-add welcome
-  const w = document.createElement('div');
-  w.className = 'welcome'; w.id = 'welcomeScreen';
-  w.innerHTML = `
-    <div class="welcome-logo">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M12 2L12 6M12 18L12 22M2 12H6M18 12H22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" stroke="white" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/>
-      </svg>
-    </div>
-    <h1>Como posso ajudar?</h1>
-    <p class="welcome-sub">Selecione um módulo na barra lateral ou comece com uma das sugestões abaixo.</p>
-    <div class="welcome-grid">
-      <div class="welcome-card" onclick="setMode('general'); sendMsg('Quais são as principais responsabilidades de um gestor de projetos e como você pode me ajudar?')">
-        <div class="welcome-card-icon">◎</div>
-        <div class="welcome-card-title">Assistente Geral</div>
-        <div class="welcome-card-desc">Planejamento, métricas, templates e melhores práticas.</div>
-      </div>
-      <div class="welcome-card" onclick="setMode('sentinel'); sendMsg('Como o PM Sentinel funciona? Mostre um exemplo de análise de riscos.')">
-        <div class="welcome-card-icon">⚑</div>
-        <div class="welcome-card-title">PM Sentinel</div>
-        <div class="welcome-card-desc">Monitoramento de riscos e planos de contingência.</div>
-      </div>
-      <div class="welcome-card" onclick="setMode('stakeholder'); sendMsg('Como mapear stakeholders usando a matriz Poder × Interesse?')">
-        <div class="welcome-card-icon">⬡</div>
-        <div class="welcome-card-title">StakeholderIQ</div>
-        <div class="welcome-card-desc">Mapeamento e estratégias de engajamento.</div>
-      </div>
-      <div class="welcome-card" onclick="setMode('simulator'); sendMsg('Como o Flight Simulator funciona? Quero simular cenários críticos do meu projeto.')">
-        <div class="welcome-card-icon">◈</div>
-        <div class="welcome-card-title">Flight Simulator</div>
-        <div class="welcome-card-desc">Simulação de cenários: prazos, budget, escopo.</div>
-      </div>
-    </div>`;
-  inner.appendChild(w);
+  history=[];
+  document.getElementById('msgInner').innerHTML='';
+  injectWelcome();
 }
 
-// ── MODAL ──
+// ── MODAL ──────────────────────────────────────────────────────
 function openModal() {
-  document.getElementById('m-name').value    = project.name;
-  document.getElementById('m-status').value  = project.status;
-  document.getElementById('m-deadline').value= project.deadline;
-  document.getElementById('m-team').value    = project.team;
-  document.getElementById('m-extra').value   = project.extra;
+  document.getElementById('m-name').value     = project.name;
+  document.getElementById('m-deadline').value = project.deadline;
+  document.getElementById('m-extra').value    = project.extra;
+  applyLang(); // refresh selects with current values
   document.getElementById('overlay').classList.add('open');
 }
 function closeModal() { document.getElementById('overlay').classList.remove('open'); }
-function closeOverlay(e) { if (e.target===document.getElementById('overlay')) closeModal(); }
+function closeOverlay(e) { if(e.target===document.getElementById('overlay'))closeModal(); }
 function saveProject() {
   project.name     = document.getElementById('m-name').value.trim();
   project.status   = document.getElementById('m-status').value;
   project.deadline = document.getElementById('m-deadline').value;
   project.team     = document.getElementById('m-team').value;
   project.extra    = document.getElementById('m-extra').value.trim();
-
-  const nameEl = document.getElementById('sb-name');
-  const metaEl = document.getElementById('sb-meta');
+  const nameEl=document.getElementById('sb-name');
+  const metaEl=document.getElementById('sb-meta');
   if (project.name) {
-    nameEl.className = 'project-card-name';
-    nameEl.textContent = project.name;
-    const parts = [project.status, project.team].filter(Boolean);
-    if (parts.length) { metaEl.style.display='block'; metaEl.textContent=parts.join(' · '); }
+    nameEl.className='project-card-name'; nameEl.textContent=project.name;
+    const parts=[project.status,project.team].filter(Boolean);
+    if(parts.length){metaEl.style.display='block';metaEl.textContent=parts.join(' · ');}
   } else {
-    nameEl.className = 'project-card-empty';
-    nameEl.textContent = 'Clique para configurar →';
-    metaEl.style.display = 'none';
+    nameEl.className='project-card-empty'; nameEl.textContent=i18n[lang].project_empty;
+    metaEl.style.display='none';
   }
   closeModal();
 }
+
+// ── INIT ───────────────────────────────────────────────────────
+applyLang();
+injectWelcome();
 </script>
 </body>
 </html>
